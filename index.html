@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadot — Software & Systems Architect</title>
+  <meta name="description" content="Senior Software & Systems Architect specialising in distributed systems, event-driven microservices, and financial technology platforms." />
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --bg:        #ffffff;
+      --bg-soft:   #f8fafc;
+      --bg-card:   #ffffff;
+      --border:    #e2e8f0;
+      --text:      #0f172a;
+      --text-2:    #475569;
+      --text-3:    #94a3b8;
+      --accent:    #2563eb;
+      --accent-2:  #1d4ed8;
+      --accent-bg: #eff6ff;
+      --green:     #16a34a;
+      --green-bg:  #f0fdf4;
+      --purple:    #7c3aed;
+      --purple-bg: #f5f3ff;
+      --orange:    #ea580c;
+      --orange-bg: #fff7ed;
+      --radius:    14px;
+      --shadow:    0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
+      --shadow-lg: 0 4px 6px rgba(0,0,0,.05), 0 10px 40px rgba(0,0,0,.1);
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: InterVariable, Inter, system-ui, sans-serif;
+      font-feature-settings: 'liga' 1, 'calt' 1;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 72px 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 760px; margin: 0 auto; padding: 0 24px;
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-weight: 700; font-size: .95rem; letter-spacing: -.01em;
+      color: var(--text);
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      font-size: .85rem; font-weight: 500;
+      color: var(--text-2);
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero { padding: 80px 0 64px; }
+    .hero-inner { display: flex; align-items: flex-start; gap: 32px; }
+    .avatar-wrap { flex-shrink: 0; }
+    .avatar {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 800; color: white;
+      letter-spacing: -.03em;
+      box-shadow: 0 0 0 4px var(--accent-bg);
+    }
+    .hero-text { flex: 1; padding-top: 4px; }
+    .hero-greeting {
+      font-size: .85rem; font-weight: 600; color: var(--accent);
+      letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .hero-greeting::before {
+      content: ''; display: inline-block;
+      width: 20px; height: 2px; background: var(--accent); border-radius: 2px;
+    }
+    .hero-name {
+      font-size: 2.4rem; font-weight: 800;
+      letter-spacing: -.04em; line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-size: 1.05rem; font-weight: 500;
+      color: var(--text-2);
+      margin-bottom: 18px;
+    }
+    .hero-title strong { color: var(--accent); font-weight: 600; }
+    .hero-bio {
+      font-size: .95rem; color: var(--text-2);
+      line-height: 1.75; max-width: 540px;
+      margin-bottom: 26px;
+    }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 20px;
+      font-size: .78rem; font-weight: 600;
+      border: 1.5px solid; cursor: default;
+      transition: transform .15s;
+    }
+    .badge:hover { transform: translateY(-1px); }
+    .badge-blue   { background: var(--accent-bg);  color: var(--accent);  border-color: #bfdbfe; }
+    .badge-green  { background: var(--green-bg);   color: var(--green);   border-color: #bbf7d0; }
+    .badge-purple { background: var(--purple-bg);  color: var(--purple);  border-color: #ddd6fe; }
+    .badge-orange { background: var(--orange-bg);  color: var(--orange);  border-color: #fed7aa; }
+
+    /* ── SECTION HEADER ── */
+    .section-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: 1.5rem; font-weight: 800;
+      letter-spacing: -.02em; color: var(--text);
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: .92rem; color: var(--text-2);
+      margin-bottom: 36px; line-height: 1.65;
+    }
+
+    /* ── ABOUT ── */
+    .about-body { display: grid; gap: 16px; }
+    .about-para { font-size: .95rem; color: var(--text-2); line-height: 1.8; }
+    .about-para strong { color: var(--text); font-weight: 600; }
+    .about-highlights {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 14px; margin-top: 8px;
+    }
+    .highlight-card {
+      background: var(--bg-soft); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .highlight-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .highlight-num {
+      font-size: 1.6rem; font-weight: 800;
+      letter-spacing: -.03em; color: var(--accent);
+      line-height: 1;
+    }
+    .highlight-label { font-size: .78rem; color: var(--text-2); margin-top: 4px; font-weight: 500; }
+
+    /* ── STACK ── */
+    .stack-groups { display: grid; gap: 20px; }
+    .stack-group {
+      background: var(--bg-soft); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px;
+      transition: box-shadow .2s;
+    }
+    .stack-group:hover { box-shadow: var(--shadow); }
+    .stack-group-header {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stack-group-icon {
+      width: 34px; height: 34px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .icon-blue   { background: var(--accent-bg); }
+    .icon-green  { background: var(--green-bg); }
+    .icon-purple { background: var(--purple-bg); }
+    .icon-orange { background: var(--orange-bg); }
+    .stack-group-name { font-size: .88rem; font-weight: 700; color: var(--text); }
+    .stack-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 4px 11px; border-radius: 6px;
+      font-size: .78rem; font-weight: 600;
+      background: white; border: 1.5px solid var(--border);
+      color: var(--text-2);
+      transition: border-color .15s, color .15s, transform .15s;
+      cursor: default;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+    /* ── PROJECTS (placeholder slot) ── */
+    .projects-grid { display: grid; gap: 16px; }
+    .project-card {
+      background: var(--bg-card); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 22px 24px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 16px;
+      transition: box-shadow .2s, transform .2s, border-color .2s;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .project-card a { display: contents; }
+    .project-info { flex: 1; }
+    .project-tag {
+      font-size: .7rem; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .project-name {
+      font-size: 1rem; font-weight: 700; color: var(--text);
+      margin-bottom: 6px; letter-spacing: -.01em;
+    }
+    .project-desc { font-size: .85rem; color: var(--text-2); line-height: 1.6; }
+    .project-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .project-chip {
+      padding: 3px 9px; border-radius: 5px;
+      font-size: .72rem; font-weight: 600;
+      background: var(--accent-bg); color: var(--accent);
+      border: 1px solid #bfdbfe;
+    }
+    .project-arrow {
+      font-size: 1.1rem; color: var(--text-3);
+      transition: color .15s, transform .15s;
+      flex-shrink: 0; padding-top: 2px;
+    }
+    .project-card:hover .project-arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+    /* ── CONTACT ── */
+    .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .contact-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      display: flex; flex-direction: column; gap: 10px;
+      text-decoration: none;
+      transition: box-shadow .2s, transform .2s, border-color .2s;
+      background: var(--bg-card);
+    }
+    .contact-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+    }
+    .contact-card.linkedin:hover { border-color: #0077b5; }
+    .contact-card.github:hover   { border-color: #24292e; }
+    .contact-card.email:hover    { border-color: var(--accent); }
+    .contact-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .contact-icon.linkedin { background: #e8f4fb; }
+    .contact-icon.github   { background: #f3f4f6; }
+    .contact-icon.email    { background: var(--accent-bg); }
+    .contact-label { font-size: .78rem; font-weight: 700; color: var(--text); }
+    .contact-value { font-size: .78rem; color: var(--text-2); }
+    .contact-cta {
+      font-size: .75rem; font-weight: 600; color: var(--accent);
+      display: flex; align-items: center; gap: 4px;
+      margin-top: auto;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+    }
+    .footer-inner {
+      max-width: 760px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .footer-copy { font-size: .8rem; color: var(--text-3); }
+    .footer-copy strong { color: var(--text-2); font-weight: 600; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a {
+      font-size: .8rem; color: var(--text-3);
+      transition: color .15s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-up {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .hero-inner { flex-direction: column; gap: 20px; }
+      .hero-name { font-size: 1.9rem; }
+      .about-highlights { grid-template-columns: repeat(3, 1fr); }
+      .contact-cards { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 480px) {
+      .about-highlights { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════ NAV ════ -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">Sadot<span>.</span></div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════ HERO ════ -->
+  <div class="container">
+    <section class="hero fade-up">
+      <div class="hero-inner">
+        <div class="avatar-wrap">
+          <!-- Replace initials with your own, or swap for a real <img> tag -->
+          <div class="avatar">SA</div>
+        </div>
+        <div class="hero-text">
+          <div class="hero-greeting">Hello, I'm</div>
+          <!-- ✏️ REPLACE: Your full name -->
+          <h1 class="hero-name">Sadot Azulay</h1>
+          <!-- ✏️ REPLACE: Your job title & company/focus -->
+          <p class="hero-title">
+            Senior Software &amp; Systems Architect ·
+            <strong>Distributed Systems &amp; FinTech</strong>
+          </p>
+          <!-- ✏️ REPLACE: 2–3 sentence bio -->
+          <p class="hero-bio">
+            I design enterprise-grade distributed systems and event-driven architectures
+            for financial technology platforms. Passionate about transactional consistency,
+            real-time event processing, and turning complex architecture decisions into
+            clear, maintainable systems that teams can own and evolve.
+          </p>
+          <div class="hero-badges">
+            <span class="badge badge-blue">☕ Spring Boot</span>
+            <span class="badge badge-green">🐘 PostgreSQL</span>
+            <span class="badge badge-orange">⚡ Kafka</span>
+            <span class="badge badge-purple">🤖 AI Engineering</span>
+            <span class="badge badge-blue">🐳 Kubernetes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ ABOUT ════ -->
+    <section id="about" class="fade-up">
+      <div class="section-label">About me</div>
+      <h2 class="section-title">Building systems that last</h2>
+      <p class="section-sub">A little more about who I am and how I think.</p>
+
+      <div class="about-body">
+        <!-- ✏️ REPLACE: Your own paragraphs -->
+        <p class="about-para">
+          With over a decade of experience in enterprise software, I specialise in designing
+          <strong>production-ready distributed systems</strong> — the kind built to handle
+          real-world failures, regulatory requirements, and traffic that comes in at 3am.
+          My core focus is financial technology: PNL processing pipelines, event-driven
+          microservices, and high-availability PostgreSQL architectures.
+        </p>
+        <p class="about-para">
+          I care deeply about the gap between a technically correct design and one that
+          <strong>a team can actually maintain</strong>. That means clear documentation,
+          meaningful monitoring, and architecture decisions that don't require a PhD to
+          understand six months later. I'm currently exploring AI engineering — integrating
+          LLMs, vector search, and agent frameworks into financial data systems.
+        </p>
+
+        <!-- ✏️ REPLACE: Your own highlight numbers -->
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <div class="highlight-num">10+</div>
+            <div class="highlight-label">Years in distributed systems</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-num">FinTech</div>
+            <div class="highlight-label">Primary domain expertise</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-num">OSS</div>
+            <div class="highlight-label">Open source contributor</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ TECH STACK ════ -->
+    <section id="stack" class="fade-up">
+      <div class="section-label">Tech Stack</div>
+      <h2 class="section-title">Tools I work with</h2>
+      <p class="section-sub">Grouped by role in the architecture — not just a list of logos.</p>
+
+      <div class="stack-groups">
+
+        <div class="stack-group">
+          <div class="stack-group-header">
+            <div class="stack-group-icon icon-blue">🏗️</div>
+            <div class="stack-group-name">Backend & Microservices</div>
+          </div>
+          <div class="stack-chips">
+            <span class="chip">Spring Boot</span>
+            <span class="chip">Java</span>
+            <span class="chip">Python</span>
+            <span class="chip">REST / gRPC</span>
+            <span class="chip">Outbox Pattern</span>
+            <span class="chip">Saga Pattern</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-group-header">
+            <div class="stack-group-icon icon-green">🐘</div>
+            <div class="stack-group-name">Data & Persistence</div>
+          </div>
+          <div class="stack-chips">
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">Patroni / etcd</span>
+            <span class="chip">pg_partman</span>
+            <span class="chip">Debezium (CDC)</span>
+            <span class="chip">Redis</span>
+            <span class="chip">RabbitMQ</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-group-header">
+            <div class="stack-group-icon icon-orange">⚡</div>
+            <div class="stack-group-name">Event Streaming</div>
+          </div>
+          <div class="stack-chips">
+            <span class="chip">Apache Kafka</span>
+            <span class="chip">KIP-932 Share Groups</span>
+            <span class="chip">Kafka Streams</span>
+            <span class="chip">Schema Registry</span>
+            <span class="chip">QUIC Protocol</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-group-header">
+            <div class="stack-group-icon icon-purple">🤖</div>
+            <div class="stack-group-name">AI Engineering</div>
+          </div>
+          <div class="stack-chips">
+            <span class="chip">Claude / LLMs</span>
+            <span class="chip">LangChain</span>
+            <span class="chip">LangGraph</span>
+            <span class="chip">FAISS / pgvector</span>
+            <span class="chip">vLLM</span>
+            <span class="chip">RAG Pipelines</span>
+          </div>
+        </div>
+
+        <div class="stack-group">
+          <div class="stack-group-header">
+            <div class="stack-group-icon icon-blue">☁️</div>
+            <div class="stack-group-name">Infrastructure & DevOps</div>
+          </div>
+          <div class="stack-chips">
+            <span class="chip">Kubernetes</span>
+            <span class="chip">Docker</span>
+            <span class="chip">CI/CD Pipelines</span>
+            <span class="chip">Apache Airflow</span>
+            <span class="chip">Databricks</span>
+            <span class="chip">Ubuntu / Linux</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════ PROJECTS ════ -->
+    <section id="projects" class="fade-up">
+      <div class="section-label">Projects & Writing</div>
+      <h2 class="section-title">Things I've built & shared</h2>
+      <p class="section-sub">
+        Architecture guides, interactive decks, and technical deep-dives.
+        <!-- ✏️ Add or remove cards as needed -->
+      </p>
+
+      <div class="projects-grid">
+
+        <!-- ✏️ REPLACE href with your actual GitHub Pages URL for this deck -->
+        <div class="project-card" onclick="window.open('https://yourusername.github.io/ai-architecture-2026','_blank')">
+          <div class="project-info">
+            <div class="project-tag">Interactive Deck · 2026</div>
+            <div class="project-name">Modern AI Architecture — 8 Essential Tools</div>
+            <div class="project-desc">
+              A plain-English interactive guide to the full AI engineering stack for 2026:
+              vLLM, Claude, LangChain, LangGraph, Databricks, FAISS, Docker and Apache Airflow —
+              with a validated Mermaid architecture diagram showing how they connect.
+            </div>
+            <div class="project-chips">
+              <span class="project-chip">AI Engineering</span>
+              <span class="project-chip">Architecture</span>
+              <span class="project-chip">vLLM</span>
+              <span class="project-chip">LangGraph</span>
+            </div>
+          </div>
+          <div class="project-arrow">↗</div>
+        </div>
+
+        <!-- ✏️ TEMPLATE: Duplicate this card for each new project -->
+        <div class="project-card" onclick="window.open('#','_blank')">
+          <div class="project-info">
+            <div class="project-tag">Architecture Guide · Coming Soon</div>
+            <div class="project-name">Event-Driven PNL Processing at Scale</div>
+            <div class="project-desc">
+              Deep-dive into building a high-availability PNL calculation pipeline
+              using Kafka, the Outbox Pattern, and PostgreSQL with logical replication —
+              designed for regulatory compliance in financial environments.
+            </div>
+            <div class="project-chips">
+              <span class="project-chip">Kafka</span>
+              <span class="project-chip">PostgreSQL</span>
+              <span class="project-chip">FinTech</span>
+              <span class="project-chip">Outbox Pattern</span>
+            </div>
+          </div>
+          <div class="project-arrow">↗</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════ CONTACT ════ -->
+    <section id="contact" class="fade-up">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Let's connect</h2>
+      <p class="section-sub">
+        Open to architecture discussions, technical collaborations, and interesting problems.
+      </p>
+
+      <div class="contact-cards">
+
+        <!-- ✏️ REPLACE href with your actual LinkedIn URL -->
+        <a class="contact-card linkedin"
+           href="https://linkedin.com/in/YOUR-LINKEDIN-HANDLE"
+           target="_blank" rel="noopener">
+          <div class="contact-icon linkedin">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#0077b5">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">LinkedIn</div>
+            <!-- ✏️ REPLACE with your LinkedIn display name -->
+            <div class="contact-value">Sadot Azulay</div>
+          </div>
+          <div class="contact-cta">View profile →</div>
+        </a>
+
+        <!-- ✏️ REPLACE href with your actual GitHub URL -->
+        <a class="contact-card github"
+           href="https://github.com/YOUR-GITHUB-USERNAME"
+           target="_blank" rel="noopener">
+          <div class="contact-icon github">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#24292e">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">GitHub</div>
+            <!-- ✏️ REPLACE with your GitHub username -->
+            <div class="contact-value">@your-username</div>
+          </div>
+          <div class="contact-cta">See repositories →</div>
+        </a>
+
+        <!-- ✏️ REPLACE href & display with your actual email -->
+        <a class="contact-card email"
+           href="mailto:your@email.com">
+          <div class="contact-icon email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <!-- ✏️ REPLACE with your email address -->
+            <div class="contact-value">your@email.com</div>
+          </div>
+          <div class="contact-cta">Send a message →</div>
+        </a>
+
+      </div>
+    </section>
+  </div><!-- /container -->
+
+  <!-- ════ FOOTER ════ -->
+  <footer>
+    <div class="footer-inner">
+      <!-- ✏️ REPLACE name -->
+      <div class="footer-copy">
+        © 2026 <strong>Sadot Azulay</strong> · Built with plain HTML &amp; hosted on GitHub Pages
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════ SCROLL ANIMATION ════ -->
+  <script>
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
